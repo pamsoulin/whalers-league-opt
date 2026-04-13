@@ -1,5 +1,5 @@
 import numpy as np
-import matplotlib.pyplot as plt
+import plotext as plt
 from IPython import display
 
 def metropolis_acceptance_prob(dy, temp):
@@ -17,11 +17,6 @@ def generate_logarithmic_annealing_schedule(t_init):
 
 # implements simulated annealing to minimize the function f
 def simulated_annealing(f, x, T, t, k_max, avg_interval = -1, plot_interval=-1):
-
-    fig = plt.figure(figsize=(10, 6))
-    ax1 = fig.add_subplot(3, 1, 1)
-    ax2 = fig.add_subplot(3, 1, 2)
-    ax3 = fig.add_subplot(3, 1, 3)
 
     ys = []
     acc_probs = []
@@ -73,34 +68,30 @@ def simulated_annealing(f, x, T, t, k_max, avg_interval = -1, plot_interval=-1):
                     y_sum, acc_prob_sum = 0, 0
             if k%plot_interval == 0:
                 display.clear_output(wait = True)
-                ax1.cla()
-                ax2.cla()
-                ax3.cla()
                 print(f"k = {k}")
                 print(f"y_best: {y_best}")
                 print(f"y_current: {y_current}")
-                ax1.plot(ys)
-                ax2.scatter(range(k+1), acc_probs, alpha = 0.5)
-                ax3.plot(temps[1:])
-
+                plt.clf()
+                plt.subplots(3, 1)
+                plt.subplot(1, 1)
+                plt.plot(ys)
                 if avg_interval > -1:
                     # print(avg_xs)
                     # print(y_avgs)
-                    ax1.plot(avg_xs, y_avgs, color='red')
-                    ax2.plot(avg_xs, acc_prob_avgs, color='red')
+                    plt.plot(avg_xs, y_avgs, color='red')
+                plt.subplot(2, 1)
+                plt.scatter(list(range(k+1)), acc_probs)
+                if avg_interval > -1:
+                    plt.plot(avg_xs, acc_prob_avgs, color='red')
+                plt.subplot(3, 1)
+                plt.plot(temps[1:])
+                plt.show()
 
-                display.display(fig)
-            
-                    
+
     return x_best
 
 # implements simulated annealing to minimize the function f
 def simulated_annealing_with_greedy_search(f, x, T, t, k_max, avg_interval = -1, plot_interval=-1):
-
-    fig = plt.figure(figsize=(10, 6))
-    ax1 = fig.add_subplot(3, 1, 1)
-    ax2 = fig.add_subplot(3, 1, 2)
-    ax3 = fig.add_subplot(3, 1, 3)
 
     ys = []
     acc_probs = []
@@ -139,7 +130,7 @@ def simulated_annealing_with_greedy_search(f, x, T, t, k_max, avg_interval = -1,
                 i += 1
             #print(f"number of iterations for greedy search: {i}")
         if y_current < y_best:
-            x_best, y_best = x_current, y_current 
+            x_best, y_best = x_current, y_current
 
 
 
@@ -166,34 +157,30 @@ def simulated_annealing_with_greedy_search(f, x, T, t, k_max, avg_interval = -1,
                     y_sum, acc_prob_sum = 0, 0
             if k%plot_interval == 0:
                 display.clear_output(wait = True)
-                ax1.cla()
-                ax2.cla()
-                ax3.cla()
                 print(f"k = {k}")
                 print(f"y_best: {y_best}")
                 print(f"y_current: {y_current}")
-                ax1.plot(ys)
-                ax2.scatter(range(k+1), acc_probs, alpha = 0.5)
-                ax3.plot(temps[1:])
-
+                plt.clf()
+                plt.subplots(3, 1)
+                plt.subplot(1, 1)
+                plt.plot(ys)
                 if avg_interval > -1:
                     # print(avg_xs)
                     # print(y_avgs)
-                    ax1.plot(avg_xs, y_avgs, color='red')
-                    ax2.plot(avg_xs, acc_prob_avgs, color='red')
+                    plt.plot(avg_xs, y_avgs, color='red')
+                plt.subplot(2, 1)
+                plt.scatter(list(range(k+1)), acc_probs)
+                if avg_interval > -1:
+                    plt.plot(avg_xs, acc_prob_avgs, color='red')
+                plt.subplot(3, 1)
+                plt.plot(temps[1:])
+                plt.show()
 
-                display.display(fig)
-            
-                    
+
     return x_best
 
 # implements simulated annealing to minimize the function f
 def simulated_annealing_with_tabu(f, x, T, t, k_max, tabu_len, avg_interval = -1, plot_interval=-1):
-
-    fig = plt.figure(figsize=(10, 6))
-    ax1 = fig.add_subplot(3, 1, 1)
-    ax2 = fig.add_subplot(3, 1, 2)
-    ax3 = fig.add_subplot(3, 1, 3)
 
     tabu_list = []
 
@@ -249,37 +236,32 @@ def simulated_annealing_with_tabu(f, x, T, t, k_max, tabu_len, avg_interval = -1
                     avg_xs = [((i+1)*avg_interval)-(avg_interval//2) for i in range(k//avg_interval)]
                     y_sum, acc_prob_sum = 0, 0
             if k%plot_interval == 0:
-                
                 display.clear_output(wait = True)
-                ax1.cla()
-                ax2.cla()
-                ax3.cla()
                 print(f"k = {k}")
                 print(f"y_best: {y_best}")
                 print(f"y_current: {y_current}")
-                ax1.plot(ys)
-                ax2.scatter(range(k+1), acc_probs, alpha = 0.5)
-                ax3.plot(temps[1:])
-
+                plt.clf()
+                plt.subplots(3, 1)
+                plt.subplot(1, 1)
+                plt.plot(ys)
                 if avg_interval > -1:
                     # print(avg_xs)
                     # print(y_avgs)
-                    ax1.plot(avg_xs, y_avgs, color='red')
-                    ax2.plot(avg_xs, acc_prob_avgs, color='red')
+                    plt.plot(avg_xs, y_avgs, color='red')
+                plt.subplot(2, 1)
+                plt.scatter(list(range(k+1)), acc_probs)
+                if avg_interval > -1:
+                    plt.plot(avg_xs, acc_prob_avgs, color='red')
+                plt.subplot(3, 1)
+                plt.plot(temps[1:])
+                plt.show()
 
-                display.display(fig)
-            
-                    
+
     return x_best
 
 
 # implements simulated annealing to minimize the function f
 def simulated_annealing_with_adaptive_cooling(f, x, T, t, t_init, window_size, k_max, avg_interval = -1, plot_interval=-1):
-
-    fig = plt.figure(figsize=(10, 6))
-    ax1 = fig.add_subplot(3, 1, 1)
-    ax2 = fig.add_subplot(3, 1, 2)
-    ax3 = fig.add_subplot(3, 1, 3)
 
     ys = []
     acc_probs = []
@@ -342,23 +324,24 @@ def simulated_annealing_with_adaptive_cooling(f, x, T, t, t_init, window_size, k
                     y_sum, acc_prob_sum = 0, 0
             if k%plot_interval == 0:
                 display.clear_output(wait = True)
-                ax1.cla()
-                ax2.cla()
-                ax3.cla()
                 print(f"k = {k}")
                 print(f"y_best: {y_best}")
                 print(f"y_current: {y_current}")
-                ax1.plot(ys)
-                ax2.scatter(range(k+1), acc_probs, alpha = 0.5)
-                ax3.plot(temps[1:])
-
+                plt.clf()
+                plt.subplots(3, 1)
+                plt.subplot(1, 1)
+                plt.plot(ys)
                 if avg_interval > -1:
                     # print(avg_xs)
                     # print(y_avgs)
-                    ax1.plot(avg_xs, y_avgs, color='red')
-                    ax2.plot(avg_xs, acc_prob_avgs, color='red')
+                    plt.plot(avg_xs, y_avgs, color='red')
+                plt.subplot(2, 1)
+                plt.scatter(list(range(k+1)), acc_probs)
+                if avg_interval > -1:
+                    plt.plot(avg_xs, acc_prob_avgs, color='red')
+                plt.subplot(3, 1)
+                plt.plot(temps[1:])
+                plt.show()
 
-                display.display(fig)
-            
-                    
+
     return x_best
